@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>Вход</title></head>
+<body>
+<h2>Вход</h2>
+<input id="username" placeholder="Имя">
+<input id="password" type="password" placeholder="Пароль">
+<button onclick="login()">Войти</button>
+<p>или <a href="register.html">зарегистрироваться</a></p>
+
+<script>
+function login(){
+  fetch('/login',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      username:document.getElementById('username').value,
+      password:document.getElementById('password').value
+    })
+  }).then(r=>r.json()).then(data=>{
+    if(data.success) location.href='index.html';
+    else alert(data.message);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Чат</title>
+<style>
+body { font-family: sans-serif; max-width: 600px; margin: auto; padding-top: 20px; }
+#contacts { margin-bottom: 20px; }
+#messages { list-style: none; padding: 0; height: 300px; overflow-y: auto; border: 1px solid #ccc; }
+#messages li { background: #eee; margin-bottom: 5px; padding: 5px 10px; border-radius: 4px; }
+#msg { width: 70%; padding: 5px; }
+button { padding: 5px 10px; }
+</style>
+</head>
+<body>
+<h2>Чат</h2>
+<div id="contacts"></div>
+<ul id="messages"></ul>
+<input id="msg" placeholder="Введите сообщение">
+<input type="file" id="file">
+<button onclick="send()">Отправить</button>
+
+<script src="js/app.js"></script>
+</body>
+</html>
